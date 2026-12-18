@@ -32,11 +32,6 @@ CSRF_TRUSTED_ORIGINS = [
     "https://loyalty.net",
     "https:/loyalty.net",
 ]
-
-if railway_domain:
-    railway_origin = f"https://{railway_domain}"
-    if railway_origin not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(railway_origin)
         
 if PUBLIC_BASE_URL:
     CSRF_TRUSTED_ORIGINS.append(PUBLIC_BASE_URL)
