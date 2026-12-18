@@ -1,1 +1,1 @@
-web: gunicorn loyalty.wsgi --log-file -
+web: gunicorn restaurant_loyalty.wsgi --log-file -
