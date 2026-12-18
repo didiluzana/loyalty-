@@ -25,7 +25,19 @@ elif not DEBUG:
 ALLOWED_HOSTS = ["*"]
 if PUBLIC_BASE_URL:
     ALLOWED_HOSTS.append(urlsplit(PUBLIC_BASE_URL).hostname)
-CSRF_TRUSTED_ORIGINS = [x.strip() for x in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if x.strip()]
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://loyalty.up.railway.app",
+    "https://loyalty.net",
+    "https:/loyalty.net",
+]
+
+if railway_domain:
+    railway_origin = f"https://{railway_domain}"
+    if railway_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(railway_origin)
+        
 if PUBLIC_BASE_URL:
     CSRF_TRUSTED_ORIGINS.append(PUBLIC_BASE_URL)
 
